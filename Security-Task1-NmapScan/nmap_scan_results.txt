@@ -1,0 +1,59 @@
+===================================================================
+              OASIS INFOBYTE SECURITY ANALYST INTERNSHIP
+                  TASK 1: BASIC NETWORK SCANNING
+===================================================================
+
+Name:             Anuj Gusain
+Target Scanned:   10.0.2.15 (my own Kali Linux VM, VirtualBox, NAT)
+Date Performed:   21 December 2026
+Tool Used:        Nmap (Network Mapper) v7.99
+
+Note: Only my own virtual machine was scanned. SSH and Apache2 were
+started before scanning so that there were open ports to analyse.
+
+
+-------------------------------------------------------------------
+1. BASIC SCAN RESULTS (specific common ports)
+-------------------------------------------------------------------
+Command Run:      nmap -p 22,25,80,110,143,443,554,1723,5900,8888 $IP -oN 1_basic.txt
+Status:           Completed successfully (5.28 seconds)
+Open Ports Discovered:
+  - 22/tcp    open      ssh
+  - 80/tcp    open      http
+Filtered Ports (no response):
+  - 25/tcp    filtered  smtp
+  - 110/tcp   filtered  pop3
+  - 143/tcp   filtered  imap
+  - 443/tcp   filtered  https
+  - 554/tcp   filtered  rtsp
+  - 1723/tcp  filtered  pptp
+  - 5900/tcp  filtered  vnc
+  - 8888/tcp  filtered  sun-answerbook
+
+
+-------------------------------------------------------------------
+2. SERVICE VERSION DETECTION RESULTS (-sV)
+-------------------------------------------------------------------
+Command Run:      nmap -sV -p 22,25,80,110,143,443,554,1723,5900,8888 $IP -oN 2_service.txt
+Status:           Completed successfully (11.53 seconds)
+Detailed Service Versions:
+  - Port 22/tcp:  OpenSSH 10.4p1 Debian 5 (protocol 2.0)
+  - Port 80/tcp:  Apache httpd 2.4.68 ((Debian))
+Other ports:      25, 110, 143, 443, 554, 1723, 5900 and 8888 were filtered
+Service Info:     OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+
+-------------------------------------------------------------------
+3. OPERATING SYSTEM FINGERPRINTING RESULTS (-O)
+-------------------------------------------------------------------
+Command Run:      nmap -O -p 22,25,80,110,143,443,554,1723,5900,8888 $IP -oN 3_os.txt
+Status:           Completed (9.00 seconds)
+OS Estimates:     No exact OS match found.
+                  Aggressive guesses: Linux 5.0 - 6.2 (96%),
+                  HP P2000 G3 NAS device (92%), Linux 3.7 - 4.19 (91%),
+                  Linux 2.6.32 (91%), Linux 4.10 (91%),
+                  Android 7.0 (Linux 3.18) (90%), Linux 5.15 (90%),
+                  Linux 5.4 - 5.8 (90%), Linux 5.9 (90%), Linux 6.17 (90%)
+Warning:          Results may be unreliable because Nmap could not find
+                  at least 1 open and 1 closed port.
+Network Distance: 0 hops (I scanned my own machine)
